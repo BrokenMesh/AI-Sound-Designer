@@ -1,0 +1,14 @@
+name: Cartoon plop
+description: Round and funny
+layers:
+- name: plop
+  source:
+    type: preset
+    name: popup
+    knobs: {pitch: 300}
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.3, debris: 0}
+  gain: -7

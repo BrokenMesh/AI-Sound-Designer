@@ -1,0 +1,13 @@
+name: Only clothing
+description: No voice, fits when the jump is used very often
+layers:
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.28}
+  gain: 0
+- name: air
+  source: {type: whoosh, low: 250, high: 1500, peak: 0.35, tone: 0.05}
+  length: 0.26
+  gain: -8

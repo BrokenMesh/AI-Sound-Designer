@@ -1,0 +1,15 @@
+name: Loot jingles
+description: Coins and keys in the bag
+layers:
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.5, debris: 0.1}
+- name: loot
+  source:
+    type: preset
+    name: coins_drop
+    knobs: {amount: 0.25}
+  start: 0.03
+  gain: -10

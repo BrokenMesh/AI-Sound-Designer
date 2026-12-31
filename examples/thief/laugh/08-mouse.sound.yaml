@@ -1,0 +1,8 @@
+name: Tiny laugh
+description: Cartoon mouse size
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: hi hi hi hi hi, pitch: 620, size: 1.85, energy: 0.6, speed: 14}

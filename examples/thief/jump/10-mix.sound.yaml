@@ -1,0 +1,15 @@
+name: Ha with tone
+description: Bright shout and rising cartoon tone, equally loud
+layers:
+- name: voice
+  source:
+    type: preset
+    name: grunt
+    knobs: {say: ha, pitch: 250, size: 1.2, effort: 0.4}
+  gain: -3
+- name: tone
+  source:
+    type: preset
+    name: jump_cartoon
+    knobs: {pitch: 330, height: 19, soft: 0.6, time: 0.26}
+  gain: -3

@@ -1,0 +1,81 @@
+door_creak:
+  description: Old door opens slowly
+  knobs:
+    pitch: {value: 520, low: 150, high: 2200, text: big gate to small cupboard}
+    time: {value: 1.3, low: 0.2, high: 6, text: length in seconds}
+    rusty: {value: 0.5, low: 0, high: 1, text: dry wood to rusty hinge}
+  layers:
+  - {name: creak, length: =time, source: {type: friction, rate: {points: [[0, 25], [=time*0.4, =70+260*rusty], [=time, 30]], wobble: {rate: 3, depth: 5}}, material: wood, freq: =pitch, rough: =0.35+0.3*rusty}, env: {attack: 0.05, sustain: 1, release: =time*0.3}}
+  - {name: hinge, length: =time, source: {type: friction, rate: {from: 480, to: 760, wobble: {rate: 4, depth: 4}}, material: metal, freq: =pitch*2.3, ring: 0.05, rough: 0.5}, env: {attack: 0.2, sustain: 1, release: =time*0.4}, gain: =-34+24*rusty}
+door_close:
+  description: Door falls shut
+  knobs:
+    heavy: {value: 0.5, low: 0, high: 1, text: room door to castle gate}
+    force: {value: 0.5, low: 0, high: 1, text: gently closed to slammed}
+  layers:
+  - {name: panel, source: {type: modal, material: wood, freq: =190-100*heavy, ring: =0.18+0.25*heavy, hardness: =0.2+0.5*force}}
+  - {name: boom, source: {type: drop, top: 110, bottom: =60-22*heavy, fall: 0.03, decay: =0.16+0.3*heavy}, gain: =-10+9*force}
+  - {name: latch, start: =0.05-0.02*force, source: {type: modal, material: metal, freq: 1450, ring: 0.07, hardness: 0.7}, gain: -13}
+  effects: [{type: reverb, space: room, mix: =0.08+0.12*force}]
+lock:
+  description: Key turns, lock snaps open
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: padlock to vault}
+  layers:
+  - {name: pins, source: {type: modal, material: metal, freq: =3000-1500*size, ring: 0.05, hardness: 0.8}, repeat: {times: [0, 0.07, 0.11, 0.19], pitch_jitter: 3, gain_jitter: 6}, gain: -9}
+  - {name: bolt, start: 0.3, source: {type: modal, material: metal, freq: =1100-650*size, ring: =0.1+0.2*size, hardness: 0.7, contact: 2}}
+  - {name: weight, start: 0.3, source: {type: drop, top: 200, bottom: 90, fall: 0.015, decay: 0.07}, gain: =-18+12*size}
+keys:
+  description: Bunch of keys jingles
+  knobs:
+    movement: {value: 0.5, low: 0, high: 1, text: careful to shaken}
+    time: {value: 0.5, low: 0.1, high: 4, text: length in seconds}
+  layers:
+  - {name: keys, length: =time, source: {type: particles, material: keys, density: {value: =25+130*movement, wobble: {rate: 7, depth: =20+80*movement}}, dynamics: 0.8}, env: {attack: 0.01, sustain: 1, release: =time*0.6}}
+coins_drop:
+  description: Handful of coins falls or is picked up
+  knobs:
+    amount: {value: 0.4, low: 0, high: 1, text: few coins to treasure}
+  layers:
+  - {name: coins, source: {type: particles, material: coins, density: {from: =50+500*amount, to: 6}, spread: 0.6}, env: {attack: 0.003, decay: =0.35+1.1*amount}}
+  - {name: clink, source: {type: modal, material: metal, freq: 2900, ring: 0.35, hardness: 0.9}, gain: -8, repeat: {times: [0, 0.06, 0.15], pitch_jitter: 4, gain_step: -3}}
+paper:
+  description: Page turns or letter unfolds
+  knobs:
+    time: {value: 0.45, low: 0.1, high: 3, text: length in seconds}
+    stiff: {value: 0.4, low: 0, high: 1, text: thin page to thick card}
+  layers:
+  - {name: sheet, length: =time, source: {type: rustle, material: paper, speed: 16, detail: =0.3+0.6*stiff}, env: {attack: =time*0.4, sustain: 1, release: =time*0.4}}
+  - {name: swish, length: =time, source: {type: whoosh, low: 900, high: 3600, peak: 0.6}, gain: -10}
+drawer:
+  description: Drawer slides open and stops
+  knobs:
+    time: {value: 0.45, low: 0.15, high: 2, text: length in seconds}
+    full: {value: 0.3, low: 0, high: 1, text: empty to full of cutlery}
+  layers:
+  - {name: slide, length: =time, source: {type: noise, color: brown}, env: {attack: 0.04, sustain: 1, release: 0.05}, gain: -4, effects: [{type: bandpass, freq: {from: 420, to: 720}, q: 1}, {type: body, material: wood, freq: 210}]}
+  - {name: stop, start: =time, source: {type: modal, material: wood, freq: 230, hardness: 0.6}}
+  - {name: cutlery, start: =time*0.9, source: {type: particles, material: keys, density: {from: 260, to: 10}, size: 1.4}, env: {attack: 0.005, decay: 0.3}, gain: =-36+30*full}
+switch:
+  description: Light switch or lever
+  knobs:
+    size: {value: 0.3, low: 0, high: 1, text: light switch to big lever}
+  layers:
+  - {name: snap, source: {type: modal, material: plastic, freq: "=glide(2300, 380, size)", ring: =0.04+0.1*size, hardness: 0.9, contact: 1.6}}
+  - {name: settle, start: =0.025+0.05*size, source: {type: modal, material: metal, freq: "=glide(3300, 700, size)", ring: 0.05}, gain: -12}
+bell:
+  description: Bell from a shop door to a church
+  knobs:
+    pitch: {value: 900, low: 90, high: 4500, text: church bell to tiny bell}
+    ring: {value: 2, low: 0.2, high: 9, text: seconds}
+  layers:
+  - {name: bell, source: {type: modal, material: bell, freq: =pitch, ring: =ring, hardness: 0.7}}
+alarm:
+  description: Alarm or siren
+  knobs:
+    pitch: {value: 750, low: 200, high: 2500, text: lower tone}
+    range: {value: 5, low: 0, high: 19, text: distance of the upper tone in semitones}
+    speed: {value: 2, low: 0.2, high: 14, text: changes per second}
+    smooth: {value: 0, low: 0, high: 1, text: 0 two tones, 1 howling}
+  layers:
+  - {name: horn, source: {type: osc, wave: square, freq: {value: =pitch*semitones(range/2), lfo: {shape: "='sine' if smooth > 0.5 else 'square'", rate: =speed, depth: =range/2}}}, effects: [{type: bandpass, freq: 1500, q: 0.6}, {type: drive, amount: 0.25}]}

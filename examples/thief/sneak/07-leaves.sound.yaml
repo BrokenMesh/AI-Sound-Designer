@@ -1,0 +1,9 @@
+name: Dry leaves
+description: Risky
+layers:
+- name: steps
+  source:
+    type: preset
+    name: step_grass
+    knobs: {weight: 0.35, dry: 0.95}
+  repeat: {count: 4, interval: 0.5, jitter: 0.08, pitch_jitter: 0.8, gain_jitter: 3}

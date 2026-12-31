@@ -1,0 +1,10 @@
+name: Villain laugh
+description: Slow and theatrical, with a small hall
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: mua ha ha ha haa, pitch: 135, size: 0.92, energy: 0.85, speed: 6}
+effects:
+- {type: reverb, space: hall, mix: 0.18, decay: 1.4}

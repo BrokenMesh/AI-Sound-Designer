@@ -1,0 +1,10 @@
+name: Triumphant
+description: Loud, he is already far away
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: aha ha ha ha, pitch: 240, size: 1.08, energy: 0.95, speed: 7.5}
+effects:
+- {type: delay, time: 0.19, feedback: 0.25, mix: 0.18}

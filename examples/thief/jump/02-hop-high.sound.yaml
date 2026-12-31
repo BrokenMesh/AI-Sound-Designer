@@ -1,0 +1,14 @@
+name: Light hop
+description: Young and effortless
+layers:
+- name: voice
+  source:
+    type: preset
+    name: grunt
+    knobs: {say: hop, pitch: 290, size: 1.2, effort: 0.25}
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.3}
+  gain: -16

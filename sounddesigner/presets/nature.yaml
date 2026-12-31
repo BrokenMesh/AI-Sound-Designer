@@ -1,0 +1,69 @@
+rain:
+  description: Rain, use length and loop for an endless sound
+  knobs:
+    heavy: {value: 0.5, low: 0, high: 1, text: drizzle to downpour}
+    roof: {value: 0.2, low: 0, high: 1, text: open field to tin roof}
+  layers:
+  - {name: hiss, source: {type: noise, wide: true}, gain: =-24+14*heavy, effects: [{type: bandpass, freq: =5200-1800*heavy, q: 0.3}]}
+  - {name: drops, source: {type: crackle, density: =150+1500*heavy, freq: 3200, snap: 0.5, bursts: 0.1, spread: 1}, gain: -5}
+  - {name: puddles, source: {type: water, density: =15+110*heavy, low: 700, high: 3800, spread: 1}, gain: -12}
+  - {name: roof, source: {type: particles, material: chain, density: =20+260*heavy, size: 1.6, spread: 1}, gain: =-46+34*roof}
+stream:
+  description: Small creek
+  knobs:
+    flow: {value: 0.5, low: 0, high: 1, text: trickle to fast water}
+  layers:
+  - {name: bubbles, source: {type: water, density: =90+320*flow, low: 320, high: 2600, spread: 0.9}}
+  - {name: rush, source: {type: noise, color: pink, wide: true}, gain: =-26+15*flow, effects: [{type: bandpass, freq: 900, q: 0.4}]}
+drip:
+  description: Single drops in a cave or sink
+  knobs:
+    pitch: {value: 900, low: 200, high: 3000, text: big to small drop}
+    count: {value: 3, low: 1, high: 12, text: number of drops}
+  layers:
+  - {name: drop, source: {type: drop, top: =pitch, bottom: =pitch*1.7, fall: 0.05, decay: 0.08, click: 0.04}, repeat: {count: =count, interval: 0.8, jitter: 0.5, pitch_jitter: 3, gain_jitter: 6}}
+  effects: [{type: reverb, space: cave, mix: 0.35}]
+splash:
+  description: Something falls into water
+  knobs:
+    size: {value: 0.5, low: 0, high: 1, text: pebble to body}
+  layers:
+  - {name: slap, source: {type: noise}, env: {attack: 0.002, decay: =0.08+0.25*size}, gain: -4, effects: [{type: lowpass, freq: {from: 7000, to: 700, time: =0.1+0.2*size}}]}
+  - {name: plunge, start: 0.03, source: {type: drop, top: =420-250*size, bottom: =820-420*size, fall: 0.09, decay: =0.15+0.25*size, click: 0}, gain: -7}
+  - {name: spray, start: 0.05, source: {type: water, density: {from: =300+900*size, to: 15}, low: 600, high: 4500, spread: 0.9}, env: {attack: 0.03, decay: =0.5+1.1*size}, gain: -4}
+fire:
+  description: Campfire or burning house
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: candle to burning house}
+    crackle: {value: 0.5, low: 0, high: 1, text: calm to very crackling}
+  layers:
+  - {name: roar, source: {type: noise, color: brown, wide: true}, gain: =-24+18*size, effects: [{type: highpass, freq: 70}, {type: lowpass, freq: 420}, {type: tremolo, rate: 5, depth: 0.35}]}
+  - {name: flutter, source: {type: noise, color: pink, wide: true}, gain: =-34+16*size, effects: [{type: bandpass, freq: 700, q: 0.5}, {type: tremolo, rate: 11, depth: 0.7}]}
+  - {name: pops, source: {type: crackle, density: =4+40*crackle, freq: 1500, bursts: 0.9, snap: 0.7}, gain: -4, effects: [{type: compress, threshold: -30, ratio: 5, attack: 0.0005}]}
+  - {name: fizz, source: {type: crackle, density: =100+300*crackle, freq: 4200, bursts: 0.7}, gain: -20}
+thunder:
+  description: Thunder with crack and long roll
+  knobs:
+    near: {value: 0.5, low: 0, high: 1, text: far rumble to direct strike}
+  layers:
+  - {name: crack, source: {type: crackle, density: {from: 3500, to: 60}, freq: 1400, bursts: 0.6}, env: {attack: 0.002, decay: 0.6}, gain: =-40+38*near, effects: [{type: drive, kind: hard, amount: 0.4}]}
+  - {name: boom, source: {type: noise, color: brown}, env: {attack: 0.01, decay: 1.6}, gain: =-8+8*near, effects: [{type: lowpass, freq: =160+700*near}]}
+  - {name: roll, start: 0.2, length: 5, source: {type: noise, color: brown, wide: true}, env: {attack: 0.5, decay: 4.3}, gain: -5, effects: [{type: lowpass, freq: 200}, {type: tremolo, rate: 2.7, depth: 0.7}]}
+  effects: [{type: reverb, space: forest, mix: 0.3, decay: 3.5}]
+birds:
+  description: Birdsong
+  knobs:
+    pitch: {value: 3400, low: 900, high: 8000, text: big to small bird}
+    lively: {value: 0.5, low: 0, high: 1, text: sleepy to excited}
+  layers:
+  - {name: near, source: {type: chirp, freq: =pitch, range: 9, sweep: 7, rate: =4+7*lively, rest: =0.55-0.35*lively, trill: 0}, pan: -0.3}
+  - {name: far, source: {type: chirp, freq: =pitch*1.25, range: 5, sweep: -5, rate: =3+4*lively, rest: 0.6, trill: 28}, gain: -12, pan: 0.5}
+  effects: [{type: reverb, space: forest, mix: 0.25}]
+crickets:
+  description: Crickets at night
+  knobs:
+    pitch: {value: 4300, low: 2500, high: 7000, text: pitch in Hz}
+    calm: {value: 0.5, low: 0, high: 1, text: busy to calm}
+  layers:
+  - {name: near, source: {type: osc, freq: =pitch}, gain: {value: -4, lfo: {shape: square, rate: =2.6-1.4*calm, depth: 30}}, effects: [{type: tremolo, rate: 32, depth: 1}], pan: -0.4}
+  - {name: far, source: {type: osc, freq: =pitch*1.09}, gain: {value: -12, lfo: {shape: square, rate: =2.1-1.1*calm, depth: 30, phase: 0.4}}, effects: [{type: tremolo, rate: 27, depth: 1}], pan: 0.6}

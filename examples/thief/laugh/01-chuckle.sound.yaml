@@ -1,0 +1,8 @@
+name: Quiet chuckle
+description: Pleased with himself, mouth nearly closed
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: hm hm hm, pitch: 150, energy: 0.2, speed: 7}

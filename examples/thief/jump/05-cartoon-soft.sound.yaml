@@ -1,0 +1,14 @@
+name: Soft cartoon
+description: Round rising tone
+layers:
+- name: tone
+  source:
+    type: preset
+    name: jump_cartoon
+    knobs: {pitch: 240, height: 12, soft: 0.95, time: 0.2}
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.3}
+  gain: -18

@@ -1,0 +1,6 @@
+name: Fast air
+description: Agile, only the air is heard
+layers:
+- name: air
+  source: {type: whoosh, low: 400, high: 3400, peak: 0.3, sharp: 1.8, tone: 0.15}
+  length: 0.32

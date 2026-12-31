@@ -1,0 +1,10 @@
+name: Retro console
+description: Like an old platform game
+layers:
+- name: tone
+  source:
+    type: preset
+    name: jump_cartoon
+    knobs: {pitch: 300, height: 17, soft: 0, time: 0.16}
+effects:
+- {type: crush, bits: 8, rate: 16000}

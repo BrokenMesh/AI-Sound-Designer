@@ -1,0 +1,8 @@
+name: High giggle
+description: Tries not to laugh out loud
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: hi hi hi hi, pitch: 390, size: 1.4, energy: 0.45, speed: 11}

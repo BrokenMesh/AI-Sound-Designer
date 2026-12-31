@@ -1,0 +1,14 @@
+name: Gravel
+description: Stones slide away
+layers:
+- name: stones
+  source:
+    type: preset
+    name: step_gravel
+    knobs: {weight: 0.9, coarse: 0.5}
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.4, debris: 0.5}
+  gain: -6

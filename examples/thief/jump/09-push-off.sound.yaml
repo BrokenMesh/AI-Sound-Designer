@@ -1,0 +1,25 @@
+name: Shoe push-off
+description: Shoe leaves the floor, then clothing
+layers:
+- name: shoe
+  source:
+    type: preset
+    name: step_wood
+    knobs: {weight: 0.6, hard: 0.4}
+- name: squeak
+  source:
+    type: friction
+    rate: {from: 420, to: 760}
+    material: rubber
+    freq: 900
+    rough: 0.3
+  length: 0.07
+  start: 0.03
+  gain: -17
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.3}
+  start: 0.06
+  gain: -7

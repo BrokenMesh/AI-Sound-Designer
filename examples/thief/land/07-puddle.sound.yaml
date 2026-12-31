@@ -1,0 +1,14 @@
+name: Puddle
+description: Wet landing
+layers:
+- name: water
+  source:
+    type: preset
+    name: step_puddle
+    knobs: {weight: 0.9, depth: 0.7}
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.35, debris: 0}
+  gain: -9

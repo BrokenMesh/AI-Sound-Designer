@@ -1,0 +1,16 @@
+name: Wood with creak
+description: One board gives him away
+layers:
+- name: steps
+  source:
+    type: preset
+    name: step_wood
+    knobs: {weight: 0.3, hard: 0.1}
+  repeat: {count: 4, interval: 0.42, jitter: 0.08, pitch_jitter: 0.8, gain_jitter: 3}
+- name: creak
+  source:
+    type: preset
+    name: door_creak
+    knobs: {pitch: 620, time: 0.45, rusty: 0.1}
+  start: 0.86
+  gain: -12

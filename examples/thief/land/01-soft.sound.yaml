@@ -1,0 +1,8 @@
+name: Soft landing
+description: Bent knees, quiet
+layers:
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.2, debris: 0}

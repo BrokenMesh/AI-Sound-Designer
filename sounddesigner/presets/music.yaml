@@ -1,0 +1,46 @@
+kick:
+  description: Bass drum
+  knobs:
+    pitch: {value: 48, low: 30, high: 90, text: final pitch}
+    punch: {value: 0.5, low: 0, high: 1, text: soft to hard}
+  layers:
+  - {name: kick, source: {type: drop, top: =130+220*punch, bottom: =pitch, fall: 0.03, decay: 0.38, click: =0.1+0.4*punch, drive: =0.3*punch}}
+snare:
+  description: Snare drum
+  knobs:
+    pitch: {value: 190, low: 100, high: 400, text: pitch of the skin}
+    wires: {value: 0.6, low: 0, high: 1, text: dull to rattling}
+  layers:
+  - {name: snare, source: {type: drum, freq: =pitch, ring: 0.18, snare: =wires, snare_ring: 0.2, hardness: 0.8}}
+hihat:
+  description: Hi-hat
+  knobs:
+    open: {value: 0.1, low: 0, high: 1, text: closed to open}
+  layers:
+  - {name: hat, source: {type: cymbal, ring: =0.06+0.9*open, cut: 6500}}
+pad:
+  description: Soft chord as background
+  knobs:
+    pitch: {value: 220, low: 55, high: 880, text: base note}
+    bright: {value: 0.4, low: 0, high: 1, text: dark to bright}
+    time: {value: 4, low: 1, high: 12, text: length in seconds}
+  layers:
+  - {name: chord, length: =time, source: {type: osc, wave: saw, freq: =pitch, chord: [0, 7, 12, 16], voices: 5, detune: 14}, env: {attack: =time*0.3, sustain: 0.9, release: =time*0.4}, effects: [{type: lowpass, freq: {from: =400+900*bright, to: =700+4500*bright}, q: 0.9}, {type: chorus, mix: 0.5}]}
+  effects: [{type: reverb, space: hall, mix: 0.35}]
+sting:
+  description: Short dramatic accent, caught or discovered
+  knobs:
+    pitch: {value: 110, low: 40, high: 440, text: base note}
+    danger: {value: 0.6, low: 0, high: 1, text: curious to threatening}
+  layers:
+  - {name: brass, source: {type: osc, wave: saw, freq: =pitch, chord: [0, 3, 6, 11], voices: 4, detune: 16}, env: {attack: 0.012, decay: 1.1}, effects: [{type: lowpass, freq: {from: =1500+4500*danger, to: 400, time: 0.7}, q: 1.2}]}
+  - {name: hit, source: {type: drum, freq: 62, ring: 0.9, hardness: 0.4}, gain: =-12+10*danger}
+  effects: [{type: reverb, space: hall, mix: 0.3}]
+mallet:
+  description: Marimba, vibraphone or music box note
+  knobs:
+    pitch: {value: 440, low: 80, high: 3000, text: note in Hz}
+    material: {value: wood, text: 'wood, metal, glass, bamboo'}
+    ring: {value: 0.6, low: 0.05, high: 5, text: seconds}
+  layers:
+  - {name: bar, source: {type: modal, material: =material, freq: =pitch, ring: =ring, hardness: 0.35, contact: 0.4, rough: 0}}

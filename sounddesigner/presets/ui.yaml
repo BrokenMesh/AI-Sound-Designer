@@ -1,0 +1,75 @@
+click:
+  description: Small button click
+  knobs:
+    pitch: {value: 1800, low: 300, high: 6000, text: dull to bright}
+    soft: {value: 0.4, low: 0, high: 1, text: hard switch to soft tap}
+  layers:
+  - {name: tick, source: {type: modal, material: plastic, freq: =pitch, ring: 0.035, hardness: =1-0.7*soft}}
+  - {name: back, start: 0.028, source: {type: modal, material: plastic, freq: =pitch*1.3, ring: 0.02, hardness: =0.9-0.6*soft}, gain: -10}
+hover:
+  description: Very quiet tick when the mouse is over a button
+  knobs:
+    pitch: {value: 2400, low: 400, high: 8000, text: pitch in Hz}
+  layers:
+  - {name: tick, source: {type: osc, freq: =pitch}, env: {attack: 0.002, decay: 0.03}}
+confirm:
+  description: Two rising notes, something worked
+  knobs:
+    pitch: {value: 660, low: 200, high: 2000, text: first note}
+    step: {value: 7, low: 1, high: 12, text: distance of the second note in semitones}
+    warm: {value: 0.6, low: 0, high: 1, text: glassy to warm}
+  layers:
+  - {name: notes, source: {type: additive, freq: =pitch, partials: 6, tilt: =6+12*warm, fade: 5}, env: {attack: 0.004, decay: 0.28}, repeat: {times: [0, 0.085], pitches: [0, =step], gain_step: 1}}
+  effects: [{type: reverb, space: plate, mix: 0.12, decay: 0.7}]
+error:
+  description: Two falling dull notes, not possible
+  knobs:
+    pitch: {value: 210, low: 80, high: 800, text: first note}
+    harsh: {value: 0.4, low: 0, high: 1, text: friendly to harsh}
+  layers:
+  - {name: notes, source: {type: osc, wave: square, freq: =pitch, width: 0.4}, env: {attack: 0.004, hold: 0.05, decay: 0.12}, repeat: {times: [0, 0.13], pitches: [0, -4]}, effects: [{type: lowpass, freq: =700+3800*harsh}]}
+notify:
+  description: Friendly bell for messages
+  knobs:
+    pitch: {value: 880, low: 300, high: 2600, text: pitch in Hz}
+  layers:
+  - {name: bell, source: {type: fm, freq: =pitch, ratio: 3.5, index: {from: 2.2, to: 0, time: 0.25}}, env: {attack: 0.002, decay: 0.7}, repeat: {times: [0, 0.11], pitches: [0, 5]}}
+  effects: [{type: reverb, space: plate, mix: 0.18}]
+coin:
+  description: Collecting a coin, retro or real
+  knobs:
+    pitch: {value: 988, low: 300, high: 2500, text: first note}
+    metal: {value: 0.4, low: 0, high: 1, text: pure retro to real coin}
+  layers:
+  - {name: retro, source: {type: chip, freq: =pitch, arp: [0, 5], arp_rate: 13, arp_loop: false, width: 0.5}, env: {attack: 0.001, hold: 0.07, decay: 0.32}, gain: =-4-14*metal}
+  - {name: metal, source: {type: modal, material: metal, freq: =pitch*2.6, ring: 0.6, hardness: 0.9}, gain: =-30+28*metal}
+popup:
+  description: Window or bubble pops up
+  knobs:
+    pitch: {value: 420, low: 120, high: 1500, text: size of the bubble}
+  layers:
+  - {name: pop, source: {type: drop, top: =pitch*0.6, bottom: =pitch*1.7, fall: 0.03, decay: 0.09, click: 0.03}}
+  - {name: air, source: {type: whoosh, low: 900, high: 3800, peak: 0.6}, length: 0.12, gain: -14}
+toggle:
+  description: Switch is flipped
+  knobs:
+    up: {value: 1, low: 0, high: 1, text: 0 off, 1 on}
+  layers:
+  - {name: tone, source: {type: osc, wave: triangle, freq: {from: =760-240*up, to: =520+320*up, time: 0.05}}, env: {attack: 0.002, decay: 0.08}, gain: -5}
+  - {name: click, source: {type: modal, material: plastic, freq: 1500, ring: 0.03}}
+success:
+  description: Short fanfare for a finished task
+  knobs:
+    pitch: {value: 523, low: 200, high: 1200, text: base note}
+    tempo: {value: 0.09, low: 0.04, high: 0.3, text: seconds per note}
+  layers:
+  - {name: notes, source: {type: additive, freq: =pitch, partials: 8, tilt: 9, fade: 3}, env: {attack: 0.004, decay: 0.5}, repeat: {pitches: [0, 4, 7, 12], interval: =tempo, gain_step: 1}}
+  - {name: shine, start: =tempo*3, source: {type: osc, freq: =pitch*2, chord: [0, 7, 12], voices: 3}, env: {attack: 0.02, decay: 0.8}, gain: -14}
+  effects: [{type: reverb, space: hall, mix: 0.18, decay: 1.2}]
+typewriter:
+  description: Text appears letter by letter
+  knobs:
+    letters: {value: 10, low: 1, high: 80, text: number of letters}
+    pitch: {value: 620, low: 150, high: 3000, text: pitch in Hz}
+  layers:
+  - {name: blips, source: {type: chip, freq: =pitch, width: 0.25}, env: {attack: 0.001, hold: 0.012, decay: 0.03}, repeat: {count: =letters, interval: 0.055, pitch_jitter: 2.5}}

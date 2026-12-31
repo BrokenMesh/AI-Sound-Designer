@@ -1,0 +1,162 @@
+laugh:
+  description: Laughing voice, from a chuckle to a villain
+  knobs:
+    say: {value: ha ha ha ha, text: 'the laugh in letters: hi hi hi, ho ho ho, he he'}
+    pitch: {value: 190, low: 50, high: 700, text: voice pitch in Hz}
+    size: {value: 1.05, low: 0.5, high: 2, text: giant to mouse}
+    energy: {value: 0.6, low: 0, high: 1, text: tired chuckle to loud laughter}
+    speed: {value: 7.5, low: 3, high: 16, text: sounds per second}
+  layers:
+  - name: voice
+    source: {type: voice, say: =say, pitch: {from: =pitch*(1.05+0.25*energy), to: =pitch*0.82, curve: smooth}, size: =size, speed: =speed, bounce: 0.8, fall: =2+5*energy, tension: =0.3+0.5*energy, breath: =0.35-0.2*energy, rough: 0.12}
+    effects: [{type: compress, threshold: -24, ratio: 3, attack: 0.001}]
+grunt:
+  description: Short effort of a voice, for jumping, lifting, hitting
+  knobs:
+    say: {value: hup, text: 'letters: hup, huh, ngh, oi, ja'}
+    pitch: {value: 170, low: 50, high: 700, text: voice pitch in Hz}
+    size: {value: 1, low: 0.5, high: 2, text: giant to mouse}
+    effort: {value: 0.5, low: 0, high: 1, text: casual to straining}
+    speed: {value: 9, low: 3, high: 18, text: sounds per second}
+  layers:
+  - name: voice
+    source: {type: voice, say: =say, pitch: {from: =pitch*0.95, to: =pitch*(1.05+0.35*effort)}, size: =size, speed: =speed, tension: =0.35+0.5*effort, rough: =0.08+0.4*effort, breath: 0.15, bounce: 0.2, fall: 0}
+    effects: [{type: compress, threshold: -22, ratio: 3, attack: 0.001}]
+hurt:
+  description: Voice that got hit
+  knobs:
+    say: {value: auh, text: 'letters: au, uff, ah, oh'}
+    pitch: {value: 210, low: 50, high: 800, text: voice pitch in Hz}
+    size: {value: 1.05, low: 0.5, high: 2, text: giant to mouse}
+    pain: {value: 0.5, low: 0, high: 1, text: annoyed to serious}
+    speed: {value: 7, low: 3, high: 16, text: sounds per second}
+  layers:
+  - name: voice
+    source: {type: voice, say: =say, pitch: {points: [[0, =pitch], [0.05, =pitch*(1.2+0.5*pain)], [0.4, =pitch*0.7]]}, size: =size, speed: =speed, tension: =0.45+0.45*pain, rough: =0.15+0.45*pain, breath: 0.2, bounce: 0.4, fall: 3}
+    effects: [{type: compress, threshold: -22, ratio: 3, attack: 0.001}]
+babble:
+  description: Speech without words, for cute talking characters
+  knobs:
+    say: {value: bala duna miko, text: made-up syllables}
+    pitch: {value: 260, low: 50, high: 900, text: voice pitch in Hz}
+    size: {value: 1.25, low: 0.5, high: 2, text: giant to mouse}
+    mood: {value: 3, low: 0, high: 10, text: monotone to excited}
+    speed: {value: 13, low: 4, high: 24, text: sounds per second}
+  layers:
+  - {name: voice, source: {type: voice, say: =say, pitch: {value: =pitch, wobble: {rate: 5, depth: =mood}}, size: =size, speed: =speed, bounce: 0.2, fall: 1, tension: 0.55, breath: 0.1}}
+growl:
+  description: Monster or dog growl
+  knobs:
+    pitch: {value: 62, low: 30, high: 220, text: depth of the throat}
+    size: {value: 0.65, low: 0.4, high: 1.5, text: dragon to small dog}
+    anger: {value: 0.6, low: 0, high: 1, text: grumbling to attacking}
+    time: {value: 1.1, low: 0.2, high: 5, text: length in seconds}
+  layers:
+  - {name: throat, length: =time, source: {type: voice, say: oa, pitch: {value: =pitch, wobble: {rate: 7, depth: 3}}, size: =size, rough: =0.55+0.4*anger, tension: =0.3+0.5*anger, breath: 0.25, bounce: 0, fall: -2}, env: {attack: 0.08, sustain: 1, release: 0.3}, effects: [{type: drive, kind: tube, amount: =0.15+0.45*anger}]}
+  - {name: rumble, length: =time, source: {type: noise, color: brown}, env: {attack: 0.1, sustain: 1, release: 0.3}, gain: -14, effects: [{type: tremolo, rate: =pitch/2, depth: 0.8}, {type: lowpass, freq: 300}]}
+sigh:
+  description: Breathing out, relief or boredom
+  knobs:
+    pitch: {value: 170, low: 60, high: 500, text: voice pitch in Hz}
+    size: {value: 1, low: 0.5, high: 2, text: giant to mouse}
+    voice: {value: 0.4, low: 0, high: 1, text: only air to clear voice}
+  layers:
+  - {name: voice, length: 0.9, source: {type: voice, say: haaa, pitch: {from: =pitch*1.15, to: =pitch*0.7}, size: =size, breath: =1-0.7*voice, tension: 0.15, bounce: 0.4, fall: 1}, env: {attack: 0.08, sustain: 1, release: 0.45}}
+gasp:
+  description: Startled breathing in
+  knobs:
+    size: {value: 1.15, low: 0.5, high: 2, text: giant to mouse}
+    shock: {value: 0.5, low: 0, high: 1, text: surprised to terrified}
+  layers:
+  - {name: air, length: =0.42-0.14*shock, source: {type: voice, say: ha, pitch: {from: =220*size, to: =420*size}, size: =size, breath: =1-0.35*shock, tension: 0.6, bounce: 0}, env: {attack: 0.09, sustain: 1, release: 0.06}}
+snore:
+  description: One snore with whistle on the way out
+  knobs:
+    pitch: {value: 48, low: 30, high: 120, text: flutter of the throat}
+    size: {value: 0.9, low: 0.5, high: 1.8, text: giant to mouse}
+    whistle: {value: 0.4, low: 0, high: 1, text: funny whistle}
+  layers:
+  - {name: in, length: 1.1, source: {type: voice, say: ro, pitch: {value: =pitch, wobble: {rate: 6, depth: 2}}, size: =size, rough: 0.8, breath: 0.45, tension: 0.4, bounce: 0, speed: 2}, env: {attack: 0.35, sustain: 1, release: 0.15}}
+  - {name: out, start: 1.35, length: 0.9, source: {type: noise, color: pink}, env: {attack: 0.25, sustain: 1, release: 0.5}, gain: -14, effects: [{type: bandpass, freq: 1100, q: 1.2}]}
+  - {name: whistle, start: 1.45, length: 0.75, source: {type: osc, freq: {from: 1500, to: 900, lfo: {rate: 7, depth: 0.6}}}, env: {attack: 0.2, sustain: 1, release: 0.35}, gain: =-34+18*whistle}
+munch:
+  description: Eating something crunchy
+  knobs:
+    crisp: {value: 0.6, low: 0, high: 1, text: soft bread to chips}
+    bites: {value: 3, low: 1, high: 8, text: number of bites}
+  layers:
+  - name: bites
+    source: {type: particles, material: sticks, density: {from: 900, to: 90}, size: =1.6-0.9*crisp}
+    env: {attack: 0.008, decay: =0.09+0.07*crisp}
+    repeat: {count: =bites, interval: 0.24, jitter: 0.25, pitch_jitter: 2, gain_jitter: 5}
+    effects: [{type: vowel, start: a, end: o, mix: 0.45}, {type: lowpass, freq: =2500+6500*crisp}]
+gulp:
+  description: Swallowing or drinking
+  knobs:
+    pitch: {value: 220, low: 80, high: 600, text: small or big throat}
+    count: {value: 1, low: 1, high: 6, text: number of gulps}
+  layers:
+  - {name: gulp, source: {type: drop, top: =pitch*0.7, bottom: =pitch*1.9, fall: 0.06, decay: 0.13, click: 0.02}, repeat: {count: =count, interval: 0.34, jitter: 0.2, pitch_jitter: 2}, effects: [{type: lowpass, freq: 1600}]}
+  - {name: throat, source: {type: noise, color: pink}, env: {attack: 0.01, decay: 0.05}, repeat: {count: =count, interval: 0.34, jitter: 0.2}, gain: -18, effects: [{type: bandpass, freq: 700, q: 2}]}
+burp:
+  description: Burp
+  knobs:
+    pitch: {value: 85, low: 40, high: 200, text: big belly to child}
+    time: {value: 0.6, low: 0.1, high: 3, text: length in seconds}
+  layers:
+  - {name: throat, length: =time, source: {type: voice, say: öa, pitch: {from: =pitch, to: =pitch*0.75, wobble: {rate: 14, depth: 3}}, size: 0.9, rough: 0.9, tension: 0.55, breath: 0.1, bounce: 0}, env: {attack: 0.02, sustain: 1, release: 0.12}}
+whistle:
+  description: Person whistling a small melody
+  knobs:
+    pitch: {value: 1250, low: 500, high: 3500, text: pitch in Hz}
+    tempo: {value: 0.16, low: 0.05, high: 0.6, text: seconds per note}
+  layers:
+  - {name: tone, source: {type: osc, freq: {from: =pitch*0.94, to: =pitch, time: 0.05, lfo: {rate: 6, depth: 0.15}}}, env: {attack: 0.03, hold: =tempo*0.6, decay: 0.09}, repeat: {pitches: [0, 4, 7, 4], interval: =tempo}}
+  - {name: air, source: {type: noise}, env: {attack: 0.03, hold: =tempo*3.6, decay: 0.1}, gain: -30, effects: [{type: bandpass, freq: =pitch*1.2, q: 3}]}
+  effects: [{type: reverb, space: street, mix: 0.12}]
+heartbeat:
+  description: Heartbeat, for tension
+  knobs:
+    rate: {value: 80, low: 40, high: 200, text: beats per minute}
+    beats: {value: 4, low: 1, high: 60, text: number of beats}
+  layers:
+  - {name: first, source: {type: drop, top: 85, bottom: 45, fall: 0.03, decay: 0.16, click: 0.03}, repeat: {count: =beats, interval: =60/rate}}
+  - {name: second, start: =0.3*60/rate, source: {type: drop, top: 105, bottom: 55, fall: 0.02, decay: 0.12, click: 0.02}, repeat: {count: =beats, interval: =60/rate}, gain: -4}
+  effects: [{type: lowpass, freq: 420}]
+jump_cartoon:
+  description: Rising cartoon jump
+  knobs:
+    pitch: {value: 260, low: 80, high: 1200, text: start pitch}
+    height: {value: 14, low: 2, high: 36, text: jump height in semitones}
+    time: {value: 0.22, low: 0.06, high: 0.8, text: length in seconds}
+    soft: {value: 0.6, low: 0, high: 1, text: retro square to round tone}
+  layers:
+  - {name: tone, source: {type: morph, freq: {from: =pitch, to: =pitch*semitones(height), curve: fast}, shape: =2.2*(1-soft), voices: 1}, env: {attack: 0.004, hold: =time*0.4, decay: =time*0.7}}
+  - {name: air, source: {type: whoosh, low: 500, high: 2600, tone: 0.1}, length: =time*1.3, gain: -16}
+boing:
+  description: Spring or bouncing cartoon object
+  knobs:
+    pitch: {value: 170, low: 60, high: 700, text: size of the spring}
+    wobble: {value: 5, low: 0.5, high: 14, text: how far the pitch swings}
+    time: {value: 0.8, low: 0.2, high: 3, text: length in seconds}
+  layers:
+  - {name: spring, length: =time, source: {type: fm, freq: {value: =pitch, lfo: {rate: 11, depth: =wobble}}, ratio: 1.5, index: {from: 4, to: 0.4}}, env: {attack: 0.002, decay: =time}}
+  - {name: twang, source: {type: pluck, freq: =pitch, ring: =time*0.6, brightness: 0.7}, gain: -8}
+cloth_move:
+  description: Clothes move, for turning, sneaking, jumping
+  knobs:
+    time: {value: 0.35, low: 0.08, high: 3, text: length in seconds}
+    leather: {value: 0, low: 0, high: 1, text: soft fabric to leather jacket}
+  layers:
+  - {name: cloth, length: =time, source: {type: rustle, material: cloth, speed: 12}, env: {attack: =time*0.35, sustain: 1, release: =time*0.5}, gain: =-10*leather}
+  - {name: leather, length: =time, source: {type: rustle, material: leather, speed: 9}, env: {attack: =time*0.35, sustain: 1, release: =time*0.5}, gain: =-40+40*leather}
+land:
+  description: Body lands after a jump
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: cat to troll}
+    debris: {value: 0.3, low: 0, high: 1, text: clean floor to dust and stones}
+  layers:
+  - {name: body, source: {type: drop, top: =170-60*weight, bottom: =70-32*weight, fall: 0.03, decay: =0.12+0.24*weight, click: 0.1}, gain: -4}
+  - {name: slap, source: {type: noise, color: pink}, env: {attack: 0.001, decay: =0.05+0.06*weight}, gain: 0, effects: [{type: lowpass, freq: 2200}]}
+  - {name: dust, start: 0.02, source: {type: particles, material: debris, density: {from: 500, to: 20}}, env: {attack: 0.01, decay: =0.2+0.4*weight}, gain: =-28+26*debris}
+  - {name: cloth, source: {type: rustle, material: cloth, speed: 20}, env: {attack: 0.01, decay: 0.16}, gain: -16}

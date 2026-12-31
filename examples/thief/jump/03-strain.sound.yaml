@@ -1,0 +1,21 @@
+name: Heavy effort
+description: The bag is full
+layers:
+- name: voice
+  source:
+    type: preset
+    name: grunt
+    knobs: {say: hngaa, pitch: 140, size: 0.95, effort: 0.9, speed: 10}
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.45}
+  gain: -10
+- name: loot
+  source:
+    type: preset
+    name: coins_drop
+    knobs: {amount: 0.15}
+  gain: -17
+  start: 0.05

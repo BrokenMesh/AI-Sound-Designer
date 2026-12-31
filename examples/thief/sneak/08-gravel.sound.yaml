@@ -1,0 +1,9 @@
+name: Gravel
+description: Very careful, stone by stone
+layers:
+- name: steps
+  source:
+    type: preset
+    name: step_gravel
+    knobs: {weight: 0.15, coarse: 0.35}
+  repeat: {count: 4, interval: 0.55, jitter: 0.08, pitch_jitter: 0.8, gain_jitter: 3}

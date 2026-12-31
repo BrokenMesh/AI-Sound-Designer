@@ -1,0 +1,74 @@
+hit_wood: &hit
+  description: Wooden object is hit, crate, table, door
+  knobs:
+    size: {value: 0.5, low: 0, high: 1, text: small stick to big crate}
+    force: {value: 0.6, low: 0, high: 1, text: tap to smash}
+  layers:
+  - {name: body, source: {type: modal, material: wood, freq: "=glide(900, 110, size)", ring: =0.08+0.22*size, hardness: =0.25+0.65*force}}
+  - {name: weight, source: {type: drop, top: 160, bottom: 60, fall: 0.02, decay: =0.08+0.14*size}, gain: =-22+16*size*force}
+hit_metal:
+  description: Metal object is hit, pipe, pan, container
+  knobs:
+    size: {value: 0.5, low: 0, high: 1, text: spoon to container}
+    force: {value: 0.6, low: 0, high: 1, text: tap to smash}
+    ring: {value: 0.4, low: 0, high: 1, text: held tight to ringing freely}
+  layers:
+  - {name: body, source: {type: modal, material: metal, freq: "=glide(1900, 110, size)", ring: =0.1+2.6*ring, hardness: =0.3+0.6*force, rough: 0.5}}
+  - {name: weight, source: {type: drop, top: 140, bottom: 55, fall: 0.02, decay: 0.16}, gain: =-26+20*size*force}
+hit_glass:
+  description: Glass is touched but stays whole
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: small glass to window}
+    ring: {value: 0.5, low: 0, high: 1, text: dull to ringing}
+  layers:
+  - {name: glass, source: {type: modal, material: glass, freq: "=glide(3600, 420, size)", ring: =0.12+1.4*ring, hardness: 0.7}}
+glass_break:
+  description: Glass shatters
+  knobs:
+    size: {value: 0.5, low: 0, high: 1, text: cup to shop window}
+    shards: {value: 0.6, low: 0, high: 1, text: few to many falling pieces}
+  layers:
+  - {name: crack, source: {type: noise, color: blue}, env: {attack: 0.0005, decay: =0.05+0.07*size}}
+  - {name: body, source: {type: modal, material: glass, freq: "=glide(2400, 500, size)", ring: 0.18, hardness: 1, rough: 1}, gain: -5}
+  - {name: shards, start: 0.015, source: {type: particles, material: glass, density: {from: =500+1500*shards, to: 6}, size: =0.7+0.8*size, spread: 0.8}, env: {attack: 0.004, decay: =0.4+1.1*size}, gain: -3}
+  - {name: tinkle, start: 0.22, source: {type: particles, material: glass, density: {from: 60, to: 4}, size: 0.6, spread: 0.9}, env: {attack: 0.02, decay: =0.5+0.9*size}, gain: =-18+8*shards}
+hit_stone:
+  description: Stone on stone, bricks, rocks
+  knobs:
+    size: {value: 0.5, low: 0, high: 1, text: pebble to boulder}
+    crumble: {value: 0.3, low: 0, high: 1, text: clean hit to breaking apart}
+  layers:
+  - {name: stone, source: {type: modal, material: stone, freq: "=glide(1500, 160, size)", ring: =0.05+0.12*size, hardness: 0.8, contact: 1.4}}
+  - {name: weight, source: {type: drop, top: 120, bottom: 45, fall: 0.025, decay: =0.08+0.25*size}, gain: =-24+20*size}
+  - {name: crumbs, start: 0.03, source: {type: particles, material: debris, density: {from: 260, to: 8}, size: =0.6+size}, env: {attack: 0.01, decay: =0.3+0.6*size}, gain: =-38+30*crumble}
+hit_plastic:
+  description: Plastic falls or is hit
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: bottle cap to bin}
+  layers:
+  - {name: plastic, source: {type: modal, material: plastic, freq: "=glide(1700, 190, size)", ring: =0.05+0.1*size, hardness: 0.6, rough: 0.5}}
+punch:
+  description: Fist hits a body, slightly exaggerated like in films
+  knobs:
+    power: {value: 0.6, low: 0, high: 1, text: slap to knockout}
+    comic: {value: 0.3, low: 0, high: 1, text: realistic to comic}
+  layers:
+  - {name: thump, source: {type: drop, top: =230-60*power, bottom: =75-30*power, fall: 0.025, decay: =0.12+0.16*power, click: 0.2, drive: =0.6*comic}}
+  - {name: flesh, source: {type: noise, color: pink}, env: {attack: 0.0008, decay: 0.07}, gain: -5, effects: [{type: lowpass, freq: =1200+1800*comic}, {type: eq, freq: 700, gain: 6}]}
+  - {name: snap, source: {type: noise}, env: {attack: 0.0004, decay: 0.022}, gain: =-24+18*comic, effects: [{type: highpass, freq: 1800}]}
+  effects: [{type: compress, threshold: -18, ratio: 4, attack: 0.008}]
+thud:
+  description: Heavy soft object falls, bag, body, sack
+  knobs:
+    weight: {value: 0.6, low: 0, high: 1, text: pillow to sack of cement}
+  layers:
+  - {name: low, source: {type: drop, top: =130-40*weight, bottom: =62-24*weight, fall: 0.03, decay: =0.14+0.24*weight, click: 0.05}}
+  - {name: soft, source: {type: noise, color: brown}, env: {attack: 0.003, decay: 0.12}, gain: -7, effects: [{type: lowpass, freq: 900}]}
+bounce:
+  description: Object bounces and comes to rest
+  knobs:
+    material: {value: rubber, text: 'rubber, wood, metal, plastic, glass, stone, ceramic'}
+    pitch: {value: 260, low: 60, high: 3000, text: pitch in Hz}
+    count: {value: 6, low: 2, high: 20, text: number of bounces}
+  layers:
+  - {name: bounce, source: {type: modal, material: =material, freq: =pitch}, repeat: {count: =count, interval: 0.32, speedup: 0.74, gain_step: -3.2, pitch_jitter: 0.6}}

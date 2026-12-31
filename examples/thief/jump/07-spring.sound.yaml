@@ -1,0 +1,14 @@
+name: Spring shoes
+description: Bouncy and silly
+layers:
+- name: spring
+  source:
+    type: preset
+    name: boing
+    knobs: {pitch: 190, wobble: 4, time: 0.5}
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.3}
+  gain: -16

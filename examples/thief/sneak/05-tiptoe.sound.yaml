@@ -1,0 +1,12 @@
+name: Tiptoe, comic
+description: Plucked notes as in old cartoons
+layers:
+- name: notes
+  source: {type: pluck, freq: 262, ring: 0.25, brightness: 0.35}
+  repeat:
+    interval: 0.3
+    pitches: [0, 3, 1, 4]
+- name: steps
+  source: {type: preset, name: step_carpet}
+  repeat: {count: 4, interval: 0.3}
+  gain: -9

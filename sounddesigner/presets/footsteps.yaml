@@ -1,0 +1,74 @@
+step_stone:
+  description: One step on stone, asphalt or tiles
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: light child to heavy guard}
+    hard: {value: 0.6, low: 0, high: 1, text: soft sneaker to hard heel}
+  layers:
+  - {name: heel, source: {type: drop, top: =190-70*weight, bottom: =85-35*weight, fall: 0.018, decay: 0.09, click: 0.1}, gain: =-12+9*weight}
+  - {name: contact, source: {type: modal, material: stone, freq: =420+620*hard, hardness: =0.25+0.7*hard}, gain: =-9+6*hard}
+  - {name: toe, start: 0.07, source: {type: modal, material: stone, freq: =600+700*hard, hardness: =0.15+0.6*hard}, gain: -13}
+  - {name: scuff, start: 0.03, source: {type: particles, material: sand, density: 1400}, env: {attack: 0.02, decay: 0.11}, gain: -24}
+step_wood:
+  description: One step on floorboards
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: light child to heavy guard}
+    hard: {value: 0.5, low: 0, high: 1, text: soft sneaker to hard heel}
+    hollow: {value: 0.5, low: 0, high: 1, text: solid floor to hollow stairs}
+  layers:
+  - {name: board, source: {type: modal, material: wood, freq: =230-110*weight, ring: =0.09+0.16*hollow, hardness: =0.2+0.6*hard, position: 0.4}}
+  - {name: heel, source: {type: drop, top: 150, bottom: =75-25*weight, fall: 0.02, decay: =0.1+0.1*hollow, click: 0}, gain: =-10+8*weight}
+  - {name: toe, start: 0.085, source: {type: modal, material: wood, freq: =330-120*weight, ring: 0.07, hardness: =0.2+0.5*hard}, gain: -11}
+  effects:
+  - {type: eq, freq: 260, gain: =6*hollow, q: 0.8}
+step_gravel:
+  description: One step on gravel or loose stones
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: light to heavy}
+    coarse: {value: 0.4, low: 0, high: 1, text: fine grit to big stones}
+  layers:
+  - {name: crunch, source: {type: particles, material: gravel, density: {from: =900+900*weight, to: 60}, size: =0.7+1.3*coarse}, env: {attack: 0.012, hold: 0.03, decay: =0.16+0.12*weight}}
+  - {name: push, start: 0.11, source: {type: particles, material: gravel, density: {from: 700, to: 40}, size: =0.6+1.1*coarse}, env: {attack: 0.03, decay: 0.18}, gain: -6}
+  - {name: heel, source: {type: drop, top: 130, bottom: 60, fall: 0.02, decay: 0.08, click: 0}, gain: =-16+9*weight}
+step_snow:
+  description: One step in fresh snow
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: light to heavy}
+    cold: {value: 0.5, low: 0, high: 1, text: wet snow to squeaky powder}
+  layers:
+  - {name: crunch, source: {type: particles, material: snow, density: {points: [[0, 500], [0.06, 2600], [0.24, 300]]}, size: =1.4-0.6*cold}, env: {attack: 0.03, hold: 0.06, decay: 0.2}}
+  - {name: squeak, start: 0.05, source: {type: friction, rate: {from: 240, to: 420}, material: cardboard, freq: 900, rough: 0.7}, env: {attack: 0.03, decay: 0.12}, gain: =-34+16*cold}
+  - {name: weight, source: {type: drop, top: 100, bottom: 55, fall: 0.03, decay: 0.1, click: 0}, gain: =-20+10*weight}
+step_metal:
+  description: One step on a metal grid, ladder or container
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: light to heavy}
+    ring: {value: 0.4, low: 0, high: 1, text: dull plate to ringing grid}
+  layers:
+  - {name: plate, source: {type: modal, material: metal, freq: =340-140*weight, ring: =0.12+0.9*ring, hardness: 0.55, rough: 0.6}}
+  - {name: heel, source: {type: drop, top: 170, bottom: 70, fall: 0.02, decay: 0.12}, gain: =-10+8*weight}
+  - {name: toe, start: 0.08, source: {type: modal, material: metal, freq: =460-150*weight, ring: =0.08+0.5*ring, hardness: 0.4, rough: 0.6}, gain: -10}
+step_grass:
+  description: One step on grass, leaves or forest floor
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: light to heavy}
+    dry: {value: 0.4, low: 0, high: 1, text: wet meadow to dry autumn leaves}
+  layers:
+  - {name: blades, source: {type: rustle, material: leaves, speed: 22, detail: =dry}, env: {attack: 0.03, hold: 0.04, decay: 0.2}}
+  - {name: crackle, source: {type: particles, material: leaves, density: 700}, env: {attack: 0.02, decay: 0.22}, gain: =-22+18*dry}
+  - {name: soil, source: {type: drop, top: 110, bottom: 55, fall: 0.025, decay: 0.07, click: 0}, gain: =-20+12*weight}
+step_puddle:
+  description: One step into shallow water
+  knobs:
+    weight: {value: 0.5, low: 0, high: 1, text: light to heavy}
+    depth: {value: 0.4, low: 0, high: 1, text: wet ground to deep puddle}
+  layers:
+  - {name: slap, source: {type: noise}, env: {attack: 0.002, decay: =0.07+0.1*weight}, gain: -4, effects: [{type: bandpass, freq: =2400-1300*depth, q: 0.5}]}
+  - {name: spray, start: 0.02, source: {type: water, density: {from: =500+700*depth, to: 30}, low: =900-450*depth, high: 5500}, env: {attack: 0.01, decay: =0.25+0.35*depth}, gain: -2}
+  - {name: plop, start: 0.03, source: {type: drop, top: 180, bottom: =420-160*depth, fall: 0.05, decay: 0.12, click: 0}, gain: =-18+10*depth}
+step_carpet:
+  description: One muffled step on carpet, for sneaking
+  knobs:
+    weight: {value: 0.4, low: 0, high: 1, text: light to heavy}
+  layers:
+  - {name: thud, source: {type: drop, top: 125, bottom: 60, fall: 0.03, decay: 0.09, click: 0}, gain: =-12+9*weight}
+  - {name: fibers, start: 0.01, source: {type: rustle, material: cloth, speed: 25}, env: {attack: 0.012, decay: 0.12}, gain: 0, effects: [{type: lowpass, freq: 2600}]}

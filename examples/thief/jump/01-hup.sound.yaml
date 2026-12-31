@@ -1,0 +1,14 @@
+name: Short hup
+description: Voice and a bit of clothing
+layers:
+- name: voice
+  source:
+    type: preset
+    name: grunt
+    knobs: {say: hup, pitch: 190}
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.3}
+  gain: -14

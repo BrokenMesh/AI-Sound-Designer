@@ -1,0 +1,14 @@
+name: Normal
+description: Body, shoe and some dust
+layers:
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.45, debris: 0.3}
+- name: shoe
+  source:
+    type: preset
+    name: step_stone
+    knobs: {weight: 0.5}
+  gain: -8

@@ -1,0 +1,71 @@
+laser:
+  description: Sci-fi shot
+  knobs:
+    pitch: {value: 1900, low: 400, high: 6000, text: small to big weapon, low is big}
+    time: {value: 0.2, low: 0.05, high: 1, text: length in seconds}
+    dirt: {value: 0.2, low: 0, high: 1, text: clean to distorted}
+  layers:
+  - {name: beam, source: {type: osc, wave: saw, freq: {from: =pitch, to: =pitch*0.09, time: =time}, voices: 2, detune: 14}, env: {attack: 0.001, decay: =time*1.2}, effects: [{type: drive, amount: =dirt}, {type: lowpass, freq: 7000}]}
+  - {name: kick, source: {type: drop, top: 320, bottom: 70, fall: 0.02, decay: 0.09}, gain: -8}
+charge:
+  description: Energy builds up
+  knobs:
+    time: {value: 1.2, low: 0.3, high: 6, text: length in seconds}
+    pitch: {value: 110, low: 40, high: 600, text: start pitch}
+  layers:
+  - {name: core, length: =time, source: {type: osc, wave: saw, freq: {from: =pitch, to: =pitch*6}, voices: 5, detune: 18}, env: {attack: =time*0.9, sustain: 1, release: 0.05}, effects: [{type: lowpass, freq: {from: 300, to: 7000}, q: 3}]}
+  - {name: spark, length: =time, source: {type: crackle, density: {from: 5, to: 260}, freq: 4500}, env: {attack: =time*0.9, sustain: 1, release: 0.05}, gain: -8}
+powerup:
+  description: Bonus collected
+  knobs:
+    pitch: {value: 330, low: 120, high: 1000, text: base note}
+    retro: {value: 0.5, low: 0, high: 1, text: soft to 8-bit}
+  layers:
+  - {name: run, source: {type: chip, freq: {from: =pitch, to: =pitch*2}, arp: [0, 4, 7, 12], arp_rate: 22, width: 0.25}, env: {attack: 0.002, hold: 0.35, decay: 0.2}, gain: =-18+16*retro, effects: [{type: lowpass, freq: 6500}]}
+  - {name: soft, source: {type: morph, freq: {from: =pitch, to: =pitch*4}, shape: 0.6}, env: {attack: 0.03, hold: 0.3, decay: 0.3}, gain: =-3-15*retro}
+  effects: [{type: delay, time: 0.11, feedback: 0.3, mix: 0.25}]
+sparkle:
+  description: Magic dust, item shines
+  knobs:
+    pitch: {value: 2100, low: 700, high: 5000, text: pitch in Hz}
+    amount: {value: 0.5, low: 0, high: 1, text: few to many sparks}
+    time: {value: 1, low: 0.2, high: 6, text: length in seconds}
+  layers:
+  - {name: sparks, source: {type: modal, material: glass, freq: =pitch, ring: 0.5, hardness: 0.7}, repeat: {count: =4+20*amount, interval: =time/(4+20*amount), jitter: 0.9, pitches: [0, 4, 7, 11, 14, 19, 12], gain_jitter: 14}}
+  - {name: air, length: =time, source: {type: noise, color: blue, wide: true}, env: {attack: =time*0.3, decay: =time*0.7}, gain: -32}
+  effects: [{type: reverb, space: hall, mix: 0.3, decay: 1.8}]
+teleport:
+  description: Someone appears or disappears
+  knobs:
+    pitch: {value: 300, low: 80, high: 1200, text: pitch in Hz}
+    direction: {value: 1, low: -1, high: 1, text: '1 leaves upwards, -1 arrives downwards'}
+  layers:
+  - {name: tone, length: 0.7, source: {type: morph, freq: {from: =pitch, to: =pitch*8**direction}, shape: {from: 0, to: 2}, voices: 5, detune: 25}, env: {attack: 0.05, decay: 0.65}, effects: [{type: flanger, rate: 3, feedback: 0.6}]}
+  - {name: air, length: 0.75, source: {type: whoosh, low: 400, high: 5200, peak: 0.4}, gain: -6}
+  effects: [{type: delay, time: 0.07, feedback: 0.55, mix: 0.35, pingpong: true}, {type: reverb, space: plate, mix: 0.25}]
+spell:
+  description: Spell is cast, use tone for the element
+  knobs:
+    tone: {value: 0.5, low: 0, high: 1, text: dark curse to bright healing}
+    power: {value: 0.5, low: 0, high: 1, text: small trick to big spell}
+  layers:
+  - {name: swell, length: =0.6+0.8*power, source: {type: fm, freq: "=glide(70, 420, tone)", ratio: =1.41+0.59*tone, index: {from: 0.5, to: =3+6*power}}, env: {attack: =0.15+0.2*power, decay: =0.45+0.6*power}, effects: [{type: chorus, mix: 0.6}]}
+  - {name: air, length: =0.5+0.6*power, source: {type: whoosh, low: 300, high: =1800+4200*tone, peak: 0.35}, gain: -6}
+  - {name: dust, start: 0.15, source: {type: preset, name: sparkle, knobs: {pitch: =900+1900*tone, amount: =0.2+0.6*power}}, gain: =-24+14*tone}
+  effects: [{type: reverb, space: hall, mix: 0.3}]
+robot_talk:
+  description: Robot chatter
+  knobs:
+    pitch: {value: 520, low: 150, high: 2200, text: big to small robot}
+    mood: {value: 8, low: 0, high: 24, text: bored to excited}
+    time: {value: 0.8, low: 0.15, high: 5, text: length in seconds}
+  layers:
+  - {name: beeps, length: =time, source: {type: chirp, freq: =pitch, range: =mood*1.2, sweep: =mood, rate: 9, note: 0.9, rest: 0.15, phrase: 7}, effects: [{type: ring_mod, freq: 70, mix: 0.25}, {type: device, kind: toy, noise: 0}]}
+glitch:
+  description: Electronics malfunction
+  knobs:
+    broken: {value: 0.5, low: 0, high: 1, text: hiccup to destroyed}
+  layers:
+  - {name: data, length: =0.25+0.5*broken, source: {type: chip, wave: square, freq: {value: 500, lfo: {shape: random, rate: 28, depth: =8+20*broken}}, width: 0.2}, effects: [{type: crush, bits: =7-4*broken, rate: 6000}]}
+  - {name: static, length: =0.25+0.5*broken, source: {type: crackle, density: =100+1500*broken, freq: 5000, bursts: 1}, gain: -4}
+  effects: [{type: stutter, start: 0.08, size: 0.03, times: =2+6*broken}]

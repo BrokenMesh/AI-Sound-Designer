@@ -1,0 +1,8 @@
+name: Cheeky hehehe
+description: Fast and young, just stole something
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: he he he he he, pitch: 260, size: 1.2, energy: 0.55, speed: 10}

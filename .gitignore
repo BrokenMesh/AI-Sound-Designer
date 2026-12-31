@@ -47,3 +47,11 @@ desktop.ini
 
 # Claude Code
 .claude/settings.local.json
+
+# Audio files stay local, library sounds must not be published
+*.wav
+*.ogg
+*.flac
+*.mp3
+*.aif
+*.aiff

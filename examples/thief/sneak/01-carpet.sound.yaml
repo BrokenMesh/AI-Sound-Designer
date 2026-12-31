@@ -1,0 +1,9 @@
+name: Carpet
+description: Nearly silent
+layers:
+- name: steps
+  source:
+    type: preset
+    name: step_carpet
+    knobs: {weight: 0.3}
+  repeat: {count: 4, interval: 0.42, jitter: 0.08, pitch_jitter: 0.8, gain_jitter: 3}

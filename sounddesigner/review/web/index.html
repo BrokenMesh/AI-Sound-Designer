@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Designer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="rail">
+  <header>
+    <h1 id="board-title"></h1>
+    <p id="progress"></p>
+  </header>
+  <nav id="decisions" aria-label="Decisions"></nav>
+  <footer>
+    <label for="board-note">Note for everything</label>
+    <textarea id="board-note" rows="3" placeholder="For example: everything a bit softer, no retro sounds"></textarea>
+    <button id="finish" class="primary">Send to AI</button>
+    <p id="saved" role="status"></p>
+  </footer>
+</aside>
+<main id="main">
+  <section id="brief">
+    <div id="images"></div>
+    <div id="brief-text">
+      <p id="group"></p>
+      <h2 id="title"></h2>
+      <p id="context"></p>
+      <p id="message"></p>
+    </div>
+  </section>
+  <div id="tools">
+    <button id="play-all">Play all</button>
+    <label><input type="checkbox" id="match" checked> Same loudness</label>
+    <label><input type="checkbox" id="loop"> Loop</label>
+    <span id="keys">Keys: 1 to 9 play, Space again, Enter choose, E edit, N note, arrows next decision</span>
+  </div>
+  <ol id="variants"></ol>
+  <section id="answer">
+    <label for="decision-note">Note for this decision</label>
+    <textarea id="decision-note" rows="2" placeholder="What is missing? For example: number 3, but shorter and with less bass"></textarea>
+    <label class="more"><input type="checkbox" id="more"> None fits yet, make new variants</label>
+  </section>
+</main>
+<aside id="editor" hidden aria-label="Editor"></aside>
+<div id="done" hidden>
+  <div>
+    <h2>Sent to the AI</h2>
+    <p>Your choices, notes and edits are saved. You can close this tab.</p>
+  </div>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+name: Wood, careful
+description: Soft soles on boards
+layers:
+- name: steps
+  source:
+    type: preset
+    name: step_wood
+    knobs: {weight: 0.25, hard: 0.1, hollow: 0.4}
+  repeat: {count: 4, interval: 0.42, jitter: 0.08, pitch_jitter: 0.8, gain_jitter: 3}

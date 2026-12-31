@@ -1,0 +1,10 @@
+name: Wheezing old man
+description: More air than voice
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: hö hö hö hö, pitch: 170, size: 1.0, energy: 0.05, speed: 8}
+effects:
+- {type: highpass, freq: 220}

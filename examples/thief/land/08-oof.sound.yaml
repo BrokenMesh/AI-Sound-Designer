@@ -1,0 +1,15 @@
+name: With oof
+description: Voice loses the air
+layers:
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.6, debris: 0.2}
+- name: voice
+  source:
+    type: preset
+    name: hurt
+    knobs: {say: uff, pitch: 150, pain: 0.15, speed: 9}
+  start: 0.03
+  gain: -5

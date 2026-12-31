@@ -1,0 +1,11 @@
+name: Behind the mask
+description: The scarf muffles the voice
+layers:
+- name: laugh
+  source:
+    type: preset
+    name: laugh
+    knobs: {say: he he ha ha, pitch: 185, size: 1.05, energy: 0.5, speed: 8}
+effects:
+- {type: wall, thickness: 0.28}
+- {type: eq, freq: 900, gain: 5}

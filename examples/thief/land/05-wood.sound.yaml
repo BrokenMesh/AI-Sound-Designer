@@ -1,0 +1,14 @@
+name: Wooden floor
+description: Hollow boards
+layers:
+- name: board
+  source:
+    type: preset
+    name: step_wood
+    knobs: {weight: 0.9, hollow: 0.9}
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.4, debris: 0}
+  gain: -5

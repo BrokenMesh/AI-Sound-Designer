@@ -1,0 +1,39 @@
+title: Thief, character sounds
+description: Example board with four decisions and ten variants each
+message: First round. The variants differ on purpose, from realistic to cartoon. Tell me the direction, then I refine it.
+
+decisions:
+- id: thief_laugh
+  title: Laugh
+  group: Voice
+  image: images/laugh.svg
+  context: |
+    He got away with the loot and laughs quietly on the roof.
+    Plays rarely, so it may stand out.
+  variants: laugh/*.sound.yaml
+
+- id: thief_jump
+  title: Jump
+  group: Movement
+  image: images/jump.svg
+  context: |
+    Player presses jump. Plays hundreds of times per session.
+    Must start at once and must not get annoying.
+  variants: jump/*.sound.yaml
+
+- id: thief_land
+  title: Landing
+  group: Movement
+  image: images/land.svg
+  context: Feet hit the ground after a jump from about two metres.
+  variants: land/*.sound.yaml
+
+- id: thief_sneak
+  title: Sneaking
+  group: Movement
+  image: images/sneak.svg
+  context: |
+    Four steps in a dark flat while the owner sleeps next door.
+    Choose up to two, the floor can change.
+  pick: 2
+  variants: sneak/*.sound.yaml

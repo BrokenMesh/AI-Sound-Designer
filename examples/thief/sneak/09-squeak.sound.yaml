@@ -1,0 +1,20 @@
+name: Squeaky shoes
+description: Rubber soles on tiles
+layers:
+- name: steps
+  source:
+    type: preset
+    name: step_stone
+    knobs: {weight: 0.25, hard: 0.05}
+  repeat: {count: 4, interval: 0.4, jitter: 0.08, pitch_jitter: 0.8, gain_jitter: 3}
+- name: squeak
+  source:
+    type: friction
+    rate: {from: 520, to: 880}
+    material: rubber
+    freq: 1100
+    rough: 0.25
+  length: 0.09
+  start: 0.05
+  gain: -15
+  repeat: {count: 4, interval: 0.4, pitch_jitter: 3, gain_jitter: 8}

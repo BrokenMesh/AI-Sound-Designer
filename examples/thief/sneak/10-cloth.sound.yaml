@@ -1,0 +1,16 @@
+name: Clothing dominates
+description: Steps are felt more than heard
+layers:
+- name: steps
+  source:
+    type: preset
+    name: step_carpet
+    knobs: {weight: 0.5}
+  repeat: {count: 4, interval: 0.42, jitter: 0.08, pitch_jitter: 0.8, gain_jitter: 3}
+- name: cloth
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.3}
+  gain: -4
+  repeat: {count: 4, interval: 0.42, jitter: 0.1, gain_jitter: 4}

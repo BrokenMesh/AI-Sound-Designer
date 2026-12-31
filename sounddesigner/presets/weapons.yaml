@@ -1,0 +1,44 @@
+sword_swing:
+  description: Blade cuts through air
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: dagger to greatsword}
+    ring: {value: 0.3, low: 0, high: 1, text: only air to singing blade}
+  layers:
+  - {name: air, length: =0.2+0.3*size, source: {type: whoosh, low: =900-600*size, high: =5200-3000*size, peak: 0.55, sharp: 2.5, tone: 0.5}}
+  - {name: blade, start: 0.05, source: {type: modal, material: metal, freq: =2700-1500*size, ring: 0.5, hardness: 0.4}, env: {attack: 0.05, decay: 0.4}, gain: =-38+22*ring}
+sword_hit:
+  description: Blade on blade
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: dagger to greatsword}
+    ring: {value: 0.5, low: 0, high: 1, text: short to long ringing}
+  layers:
+  - {name: clang, source: {type: modal, material: metal, freq: =1500-850*size, ring: =0.3+1.6*ring, hardness: 1, rough: 0.8}}
+  - {name: scrape, source: {type: noise, color: blue}, env: {attack: 0.001, decay: 0.09}, gain: -12, effects: [{type: body, material: metal, freq: 2400, ring: 0.1, mix: 0.7}]}
+gunshot:
+  description: Gun, from pistol to cannon
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: pistol to cannon}
+    space: {value: 0.4, low: 0, high: 1, text: dry to wide echo}
+  layers:
+  - {name: crack, source: {type: noise}, env: {attack: 0.0003, decay: =0.05+0.06*size}, effects: [{type: drive, kind: hard, amount: 0.5}]}
+  - {name: body, source: {type: noise, color: pink}, env: {attack: 0.001, decay: =0.14+0.4*size}, gain: -4, effects: [{type: lowpass, freq: {from: =5000-2500*size, to: 350, time: 0.2}}]}
+  - {name: kick, source: {type: drop, top: =220-90*size, bottom: =58-22*size, fall: 0.03, decay: =0.18+0.5*size, drive: 0.4}, gain: -2}
+  effects: [{type: compress, threshold: -14, ratio: 5, attack: 0.002}, {type: reverb, space: street, mix: =0.35*space, decay: =0.6+1.6*space}]
+explosion:
+  description: Explosion
+  knobs:
+    size: {value: 0.6, low: 0, high: 1, text: firecracker to building}
+    debris: {value: 0.5, low: 0, high: 1, text: clean to raining stones}
+  layers:
+  - {name: blast, source: {type: noise}, env: {attack: 0.001, decay: =0.15+0.35*size}, effects: [{type: lowpass, freq: {from: 9000, to: 500, time: 0.25}}, {type: drive, kind: hard, amount: 0.5}]}
+  - {name: sub, source: {type: drop, top: =170-70*size, bottom: =50-20*size, fall: 0.08, decay: =0.4+1.2*size, drive: 0.5}, gain: -7}
+  - {name: fire, start: 0.04, source: {type: noise, color: brown, wide: true}, env: {attack: 0.03, decay: =0.7+2.4*size}, gain: 0, effects: [{type: lowpass, freq: {from: 1800, to: 180, time: =0.7+1.5*size}}]}
+  - {name: stones, start: 0.25, source: {type: particles, material: debris, density: {from: 220, to: 8}, size: 1.4, spread: 0.9}, env: {attack: 0.15, decay: =0.8+1.8*size}, gain: =-26+22*debris}
+  effects: [{type: compress, threshold: -16, ratio: 3}, {type: reverb, space: street, mix: 0.2, decay: 1.8}]
+throw:
+  description: Object is thrown
+  knobs:
+    size: {value: 0.4, low: 0, high: 1, text: knife to rock}
+  layers:
+  - {name: air, length: =0.16+0.2*size, source: {type: whoosh, low: =700-400*size, high: =3400-1900*size, peak: 0.35, sharp: 2}}
+  - {name: cloth, source: {type: rustle, material: cloth, speed: 22}, env: {attack: 0.02, decay: 0.14}, gain: -14}

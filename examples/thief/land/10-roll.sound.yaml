@@ -1,0 +1,22 @@
+name: Landing with roll
+description: Lands and rolls over the shoulder
+layers:
+- name: body
+  source:
+    type: preset
+    name: land
+    knobs: {weight: 0.45, debris: 0.3}
+- name: roll
+  source:
+    type: preset
+    name: cloth_move
+    knobs: {time: 0.45, leather: 0.5}
+  start: 0.1
+  gain: -7
+- name: shoulder
+  source:
+    type: preset
+    name: thud
+    knobs: {weight: 0.3}
+  start: 0.24
+  gain: -10
